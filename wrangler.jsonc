@@ -11,7 +11,7 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "REPLACE_WITH_HYPERDRIVE_ID",
+      "id": "83e418a7078a498bacf66f4fcd013c0b",
       "localConnectionString": "postgresql://postgres:postgres@localhost:5432/siraphop_portfolio"
     }
   ],
