@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth-guard";
 import { isDatabaseConfigured } from "@/lib/db";
-import { isGithubOAuthConfigured } from "@/lib/auth";
+import { getMissingGithubAuthVars } from "@/lib/auth";
 import { LoginForm } from "@/components/auth/LoginForm";
 
 export const dynamic = "force-dynamic";
@@ -22,9 +22,9 @@ export default async function LoginPage({
     redirect(callbackUrl);
   }
 
-  const [dbConfigured, githubEnabled] = await Promise.all([
+  const [dbConfigured, missingAuthVars] = await Promise.all([
     isDatabaseConfigured(),
-    isGithubOAuthConfigured(),
+    getMissingGithubAuthVars(),
   ]);
 
   const initialError = params.error
@@ -34,7 +34,8 @@ export default async function LoginPage({
   return (
     <LoginForm
       dbConfigured={dbConfigured}
-      githubEnabled={githubEnabled}
+      githubEnabled={missingAuthVars.length === 0}
+      missingAuthVars={missingAuthVars}
       callbackUrl={callbackUrl}
       initialError={initialError}
     />

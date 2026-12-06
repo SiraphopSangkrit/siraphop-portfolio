@@ -8,9 +8,9 @@ import { parseLocale, parseTheme } from "@/lib/i18n";
 import { LocaleThemeProvider } from "@/components/providers/LocaleThemeProvider";
 
 export const metadata: Metadata = {
-  title: "สิรภพ สังข์กฤต — Software Developer",
+  title: "สิรภพ สังกฤษ — Software Developer",
   description:
-    "พอร์ตโฟลิโอของ สิรภพ สังข์กฤต (Siraphop Sangkrit) — Software Developer ผู้เชี่ยวชาญการออกแบบและพัฒนาเว็บแอปพลิเคชันแบบ Full-stack",
+    "พอร์ตโฟลิโอของ สิรภพ สังกฤษ (Siraphop Sangkrit) — Software Developer ผู้เชี่ยวชาญการออกแบบและพัฒนาเว็บแอปพลิเคชันแบบ Full-stack",
 };
 
 export default async function RootLayout({

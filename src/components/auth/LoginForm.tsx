@@ -9,6 +9,7 @@ import { GitHubIcon } from "@/components/icons/BrandIcons";
 interface LoginFormProps {
   dbConfigured: boolean;
   githubEnabled: boolean;
+  missingAuthVars?: string[];
   callbackUrl: string;
   initialError?: string;
 }
@@ -16,6 +17,7 @@ interface LoginFormProps {
 export function LoginForm({
   dbConfigured,
   githubEnabled,
+  missingAuthVars = [],
   callbackUrl,
   initialError,
 }: LoginFormProps) {
@@ -85,9 +87,15 @@ export function LoginForm({
                   <span>
                     {!dbConfigured
                       ? "ยังไม่ได้เชื่อมต่อฐานข้อมูล PostgreSQL"
-                      : "ยังไม่ได้ตั้งค่า GitHub OAuth"}
+                      : "ยังไม่ได้ตั้งค่า GitHub OAuth ใน Runtime"}
                   </span>
                 </div>
+                {missingAuthVars.length > 0 && (
+                  <p className="mt-2 text-[var(--fg-primary)]">
+                    ตัวแปร Runtime ที่ยังขาด:{" "}
+                    <code className="font-mono">{missingAuthVars.join(", ")}</code>
+                  </p>
+                )}
                 <p className="mt-2">
                   คัดลอก <code className="font-mono">.env.example</code> เป็น{" "}
                   <code className="font-mono">.env</code> แล้วตั้งค่า{" "}

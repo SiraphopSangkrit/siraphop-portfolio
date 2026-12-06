@@ -38,7 +38,7 @@ The owner's confirmed professional focus and preferred title are “Software Dev
 
 ## Brand Commitments
 
-The portfolio identifies its owner as Siraphop Sangkrit (`สิรภพ สังข์กฤต`). Confirmed professional title: “Software Developer.” Primary language: Thai (`th`), secondary language: English (`en`). Visual identity: **Precision Engineer Editorial** (`DESIGN.md`).
+The portfolio identifies its owner as Siraphop Sangkrit (`สิรภพ สังกฤษ`). Confirmed professional title: “Software Developer.” Primary language: Thai (`th`), secondary language: English (`en`). Visual identity: **Precision Engineer Editorial** (`DESIGN.md`).
 
 ## Product Principles
 

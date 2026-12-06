@@ -76,8 +76,10 @@ export async function getAuth() {
   });
 }
 
-export async function isGithubOAuthConfigured(): Promise<boolean> {
+export async function getMissingGithubAuthVars(): Promise<string[]> {
   const cfEnv = await getOptionalCloudflareEnv();
+  const missing: string[] = [];
+
   const id = (cfEnv?.GITHUB_CLIENT_ID ?? process.env.GITHUB_CLIENT_ID ?? "").trim();
   const secret = (
     cfEnv?.GITHUB_CLIENT_SECRET ??
@@ -85,5 +87,15 @@ export async function isGithubOAuthConfigured(): Promise<boolean> {
     ""
   ).trim();
   const adminEmail = (cfEnv?.ADMIN_EMAIL ?? process.env.ADMIN_EMAIL ?? "").trim();
-  return Boolean(id && secret && adminEmail);
+
+  if (!id) missing.push("GITHUB_CLIENT_ID");
+  if (!secret) missing.push("GITHUB_CLIENT_SECRET");
+  if (!adminEmail) missing.push("ADMIN_EMAIL");
+
+  return missing;
+}
+
+export async function isGithubOAuthConfigured(): Promise<boolean> {
+  const missing = await getMissingGithubAuthVars();
+  return missing.length === 0;
 }
