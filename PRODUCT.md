@@ -25,7 +25,7 @@ The owner's confirmed professional focus and preferred title are “Software Dev
 
 - The public portfolio at `/` is server-rendered with Next.js 16 App Router and dedicated sections for Hero (with availability status), Selected Work, Experience Timeline, Capabilities & Stack, About & Principles, and Contact.
 - Detailed project case studies live at `/projects/[slug]` with Markdown technical write-ups and Cloudflare R2 image galleries.
-- Owner-only authentication at `/login` (Better Auth with PostgreSQL sessions, supporting Email/Password and allowlisted GitHub OAuth; public sign-up disabled) protects the `/admin/*` CMS workspace and all write APIs via Next.js 16 `src/proxy.ts` + server session guards.
+- Owner-only authentication at `/login` (Better Auth with PostgreSQL sessions, supporting GitHub OAuth only with strict `ADMIN_EMAIL` allowlist; email/password and public sign-up disabled) protects the `/admin/*` CMS workspace and all write APIs via Next.js 16 `src/proxy.ts` + server session guards.
 - Runtime & Infrastructure: Next.js 16 on **Cloudflare Workers** via `@opennextjs/cloudflare`, **Neon Serverless PostgreSQL** pooled via **Cloudflare Hyperdrive** with **Drizzle ORM**, **Cloudflare R2** for project imagery, avatar, and Resume PDF uploads, and **Cloudflare Turnstile** for public contact form protection.
 - Local development (`npm run dev`) works immediately with bilingual starter fallback data when `DATABASE_URL` is not yet configured, and local media fallback `.local-r2/` when R2 is not bound.
 

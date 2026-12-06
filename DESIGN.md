@@ -44,7 +44,7 @@ rounded:
 ## Surfaces & Modes
 
 - **Public Portfolio (`/`, `/projects/[slug]`)**: โหมด Experience/Persuade — เน้นผลงานจริง, โครงสร้าง Case Study, ประวัติการทำงานแบบ Timeline, เมทริกซ์เทคโนโลยี 4 หมวด, และฟอร์มติดต่อที่แปลงความสนใจเป็นข้อความลง Inbox ได้ทันที
-- **Owner Auth (`/login`)**: ฟอร์มล็อกอินแบบ Minimal Architectural Panel รองรับ Email/Password และ GitHub OAuth (Owner allowlist) พร้อมสถานะการเชื่อมต่อ PostgreSQL
+- **Owner Auth (`/login`)**: ฟอร์มล็อกอินแบบ Minimal Architectural Panel รองรับ **GitHub OAuth อย่างเดียว** (Owner allowlist ด้วย `ADMIN_EMAIL`) พร้อมสถานะการเชื่อมต่อ PostgreSQL และ GitHub OAuth
 - **Admin CMS (`/admin/*`)**: โหมด Operate — Sidebar Workspace แยกหน้าชัดเจน (`Overview`, `Projects`, `Experience`, `Skills`, `Messages`, `Settings`) รองรับแท็บแก้ไข 2 ภาษา (`TH` / `EN`), Markdown Live Preview, Drag & Drop อัปโหลดขึ้น Cloudflare R2 และ Inline Confirmation (ไม่ใช้ `alert()` / `confirm()`)
 
 ## Do's and Don'ts
