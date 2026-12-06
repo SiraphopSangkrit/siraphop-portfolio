@@ -19,6 +19,7 @@
     "@fontsource-variable/anuphan": "^5.3.0",
     "@radix-ui/react-slot": "^1.2.3",
     "@tailwindcss/vite": "^4.1.16",
+    "@tanstack/react-query": "^5.108.6",
     "better-auth": "^1.7.29",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

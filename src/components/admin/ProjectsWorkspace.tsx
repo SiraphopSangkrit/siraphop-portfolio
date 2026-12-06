@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Eye, Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import type { ProjectRecord } from "@/lib/db/schema";
 import { R2UploadField } from "./R2UploadField";
+import { useApiList } from "@/lib/api-client";
 import { MarkdownRenderer } from "@/components/portfolio/MarkdownRenderer";
 
 interface ProjectsWorkspaceProps {
@@ -82,7 +83,7 @@ function toDraft(project: ProjectRecord): ProjectDraft {
 
 export function ProjectsWorkspace({ initialProjects }: ProjectsWorkspaceProps) {
   const router = useRouter();
-  const [projects, setProjects] = useState<ProjectRecord[]>(initialProjects);
+  const { data: projects, invalidate } = useApiList<ProjectRecord>("projects", "/api/projects?scope=admin", initialProjects);
   const [editing, setEditing] = useState<ProjectDraft | null>(null);
   const [langTab, setLangTab] = useState<"th" | "en">("th");
   const [mdMode, setMdMode] = useState<"edit" | "preview">("edit");
@@ -91,11 +92,7 @@ export function ProjectsWorkspace({ initialProjects }: ProjectsWorkspaceProps) {
   const [notice, setNotice] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   const reload = async () => {
-    const res = await fetch("/api/projects?scope=admin");
-    const json = (await res.json()) as { success?: boolean; data?: ProjectRecord[] };
-    if (json.success && json.data) {
-      setProjects(json.data);
-    }
+    await invalidate();
     router.refresh();
   };
 

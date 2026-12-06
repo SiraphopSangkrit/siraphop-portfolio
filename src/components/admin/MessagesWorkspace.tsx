@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Archive, CheckCircle2, Mail, Trash2 } from "lucide-react";
+import { useApiList } from "@/lib/api-client";
 import type { ContactMessageRecord, MessageStatus } from "@/lib/db/schema";
 
 interface MessagesWorkspaceProps {
@@ -11,7 +12,7 @@ interface MessagesWorkspaceProps {
 
 export function MessagesWorkspace({ initialMessages }: MessagesWorkspaceProps) {
   const router = useRouter();
-  const [messages, setMessages] = useState<ContactMessageRecord[]>(initialMessages);
+  const { data: messages, invalidate } = useApiList<ContactMessageRecord>("messages", "/api/messages", initialMessages);
   const [filter, setFilter] = useState<"all" | MessageStatus>("all");
   const [selectedId, setSelectedId] = useState<string | null>(
     initialMessages[0]?.id ?? null
@@ -29,9 +30,7 @@ export function MessagesWorkspace({ initialMessages }: MessagesWorkspaceProps) {
       body: JSON.stringify({ status }),
     });
     if (res.ok) {
-      setMessages((prev) =>
-        prev.map((m) => (m.id === id ? { ...m, status } : m))
-      );
+      await invalidate();
       router.refresh();
     }
   };
@@ -39,7 +38,7 @@ export function MessagesWorkspace({ initialMessages }: MessagesWorkspaceProps) {
   const deleteMessage = async (id: string) => {
     const res = await fetch(`/api/messages/${id}`, { method: "DELETE" });
     if (res.ok) {
-      setMessages((prev) => prev.filter((m) => m.id !== id));
+      await invalidate();
       if (selectedId === id) setSelectedId(null);
       router.refresh();
     }

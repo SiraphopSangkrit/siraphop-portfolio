@@ -1,5 +1,7 @@
 "use client";
 
+import { useApiList } from "@/lib/api-client";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Plus, Save, Trash2, X } from "lucide-react";
@@ -76,7 +78,7 @@ export function ExperienceWorkspace({
   initialExperiences,
 }: ExperienceWorkspaceProps) {
   const router = useRouter();
-  const [items, setItems] = useState<ExperienceRecord[]>(initialExperiences);
+  const { data: items, invalidate } = useApiList<ExperienceRecord>("experiences", "/api/experiences?scope=admin", initialExperiences);
   const [editing, setEditing] = useState<ExperienceDraft | null>(null);
   const [langTab, setLangTab] = useState<"th" | "en">("th");
   const [saving, setSaving] = useState(false);
@@ -84,11 +86,7 @@ export function ExperienceWorkspace({
   const [notice, setNotice] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   const reload = async () => {
-    const res = await fetch("/api/experiences?scope=admin");
-    const json = (await res.json()) as { success?: boolean; data?: ExperienceRecord[] };
-    if (json.success && json.data) {
-      setItems(json.data);
-    }
+    await invalidate();
     router.refresh();
   };
 

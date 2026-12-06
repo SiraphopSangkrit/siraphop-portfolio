@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth-guard";
 import { getUnreadMessagesCount } from "@/lib/data/portfolio";
+import { QueryProvider } from "@/components/providers/QueryProvider";
 import { AdminShell } from "@/components/admin/AdminShell";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export default async function AdminLayout({
       userName={session.user.name}
       unreadCount={unreadCount}
     >
-      {children}
+      <QueryProvider>{children}</QueryProvider>
     </AdminShell>
   );
 }

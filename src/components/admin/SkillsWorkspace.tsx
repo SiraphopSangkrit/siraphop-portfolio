@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
+import { useApiList } from "@/lib/api-client";
 import type { SkillCategory, SkillRecord } from "@/lib/db/schema";
 
 interface SkillsWorkspaceProps {
@@ -18,18 +19,14 @@ const CATEGORIES: { value: SkillCategory; label: string }[] = [
 
 export function SkillsWorkspace({ initialSkills }: SkillsWorkspaceProps) {
   const router = useRouter();
-  const [skills, setSkills] = useState<SkillRecord[]>(initialSkills);
+  const { data: skills, invalidate } = useApiList<SkillRecord>("skills", "/api/skills", initialSkills);
   const [name, setName] = useState("");
   const [category, setCategory] = useState<SkillCategory>("frontend");
   const [featured, setFeatured] = useState(true);
   const [saving, setSaving] = useState(false);
 
   const reload = async () => {
-    const res = await fetch("/api/skills");
-    const json = (await res.json()) as { success?: boolean; data?: SkillRecord[] };
-    if (json.success && json.data) {
-      setSkills(json.data);
-    }
+    await invalidate();
     router.refresh();
   };
 
