@@ -13,7 +13,7 @@ export async function verifyTurnstileToken(
   }
 
   if (!token) {
-    return { ok: false, error: "กรุณายืนยัน Cloudflare Turnstile ก่อนส่งข้อความ" };
+    return { ok: false, error: "กรุณายืนยันความปลอดภัยก่อนส่งข้อความ" };
   }
 
   try {
@@ -39,6 +39,6 @@ export async function verifyTurnstileToken(
     }
     return { ok: true };
   } catch {
-    return { ok: false, error: "ไม่สามารถตรวจสอบ Cloudflare Turnstile ได้ในขณะนี้" };
+    return { ok: false, error: "ไม่สามารถตรวจสอบความปลอดภัยได้ในขณะนี้" };
   }
 }

@@ -41,11 +41,7 @@ export default async function HomePage() {
         roleTitleEn={settings.roleTitleEn}
       />
       <main>
-        <HeroSection
-          settings={settings}
-          locale={locale}
-          isFallback={settingsRes.isFallback}
-        />
+        <HeroSection settings={settings} locale={locale} />
         <SelectedWorkSection projects={projectsRes.data} locale={locale} />
         <ExperienceSection experiences={experiencesRes.data} locale={locale} />
         <CapabilitiesSection skills={skillsRes.data} locale={locale} />

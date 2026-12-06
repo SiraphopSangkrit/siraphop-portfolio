@@ -67,11 +67,8 @@ export function SettingsWorkspace({ initialSettings }: SettingsWorkspaceProps) {
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--fg-primary)]">
-            โปรไฟล์, สถานะรับงาน และไฟล์ Resume
+            โปรไฟล์และการตั้งค่า
           </h1>
-          <p className="mt-1 text-sm text-[var(--fg-secondary)]">
-            แก้ไขข้อความหน้า Hero, About, ช่องทางติดต่อ และอัปโหลดรูปโปรไฟล์/Resume PDF ขึ้น Cloudflare R2
-          </p>
         </div>
 
         <div className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs">
@@ -342,10 +339,10 @@ export function SettingsWorkspace({ initialSettings }: SettingsWorkspaceProps) {
         )}
       </section>
 
-      {/* Direct Channels & R2 Uploads */}
+      {/* Direct Channels & Uploads */}
       <section className="space-y-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
         <h2 className="text-sm font-semibold text-[var(--fg-primary)]">
-          ช่องทางติดต่อและไฟล์บน Cloudflare R2
+          ช่องทางติดต่อและไฟล์
         </h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -388,7 +385,7 @@ export function SettingsWorkspace({ initialSettings }: SettingsWorkspaceProps) {
         </div>
 
         <R2UploadField
-          label="รูปโปรไฟล์ (Avatar — Cloudflare R2)"
+          label="รูปโปรไฟล์"
           folder="avatar"
           accept="image/jpeg,image/png,image/webp,image/avif"
           value={form.avatarUrl}
@@ -397,7 +394,7 @@ export function SettingsWorkspace({ initialSettings }: SettingsWorkspaceProps) {
         />
 
         <R2UploadField
-          label="ไฟล์ Resume / CV (PDF — Cloudflare R2)"
+          label="ไฟล์ Resume / CV (PDF)"
           folder="resume"
           accept="application/pdf"
           value={form.resumeUrl}

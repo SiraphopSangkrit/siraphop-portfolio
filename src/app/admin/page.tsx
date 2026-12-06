@@ -53,9 +53,6 @@ export default async function AdminOverviewPage() {
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--fg-primary)]">
             ภาพรวมพอร์ตโฟลิโอ
           </h1>
-          <p className="mt-1 text-sm text-[var(--fg-secondary)]">
-            จัดการเนื้อหา 2 ภาษา (TH/EN), ไฟล์บน Cloudflare R2 และกล่องข้อความติดต่องาน
-          </p>
         </div>
 
         <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs">

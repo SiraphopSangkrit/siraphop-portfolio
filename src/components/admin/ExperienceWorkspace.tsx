@@ -170,9 +170,6 @@ export function ExperienceWorkspace({
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--fg-primary)]">
             จัดการประสบการณ์ทำงาน
           </h1>
-          <p className="mt-1 text-sm text-[var(--fg-secondary)]">
-            เพิ่ม แก้ไข และจัดลำดับประวัติการทำงานแบบ 2 ภาษา
-          </p>
         </div>
         <button
           type="button"

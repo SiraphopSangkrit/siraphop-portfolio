@@ -56,13 +56,8 @@ export function AdminShell({
       <aside className="flex flex-col justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:min-h-screen lg:border-r lg:border-b-0">
         <div>
           <div className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] px-5">
-            <Link href="/admin" className="flex flex-col">
-              <span className="text-sm font-semibold tracking-tight text-[var(--fg-primary)]">
-                Portfolio CMS
-              </span>
-              <span className="font-mono text-[11px] text-[var(--fg-muted)]">
-                PostgreSQL · R2
-              </span>
+            <Link href="/admin" className="text-sm font-semibold tracking-tight text-[var(--fg-primary)]">
+              จัดการข้อมูล
             </Link>
             <Link
               href="/"
@@ -128,8 +123,7 @@ export function AdminShell({
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-col">
-        <header className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 sm:px-8">
-          <p className="font-mono text-xs text-[var(--fg-muted)]">{pathname}</p>
+        <header className="flex h-16 items-center justify-end border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 sm:px-8">
           <div className="flex items-center gap-3">
             <Link
               href="/"

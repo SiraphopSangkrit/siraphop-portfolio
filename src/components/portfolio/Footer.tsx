@@ -19,18 +19,13 @@ export function Footer({ ownerNameTh, ownerNameEn, locale }: FooterProps) {
           © {new Date().getFullYear()} {ownerName}. {t.rights}
         </p>
 
-        <div className="flex flex-wrap items-center gap-5">
-          <span className="font-mono text-[11px]">
-            Next.js · PostgreSQL · Cloudflare
-          </span>
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)]"
-          >
-            <Lock className="h-3 w-3" />
-            <span>{t.ownerPortal}</span>
-          </Link>
-        </div>
+        <Link
+          href="/admin"
+          className="inline-flex items-center gap-1.5 text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)]"
+        >
+          <Lock className="h-3 w-3" />
+          <span>{t.ownerPortal}</span>
+        </Link>
       </div>
     </footer>
   );

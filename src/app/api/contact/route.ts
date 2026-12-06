@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           error:
-            "ฐานข้อมูล PostgreSQL ยังไม่ได้เชื่อมต่อ กรุณาติดต่อทางอีเมลโดยตรงชั่วคราว",
+            "ยังไม่สามารถส่งข้อความผ่านฟอร์มได้ในขณะนี้ กรุณาติดต่อทางอีเมลโดยตรง",
         },
         { status: 503 }
       );

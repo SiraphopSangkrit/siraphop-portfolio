@@ -7,10 +7,9 @@ import { GitHubIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
 interface HeroSectionProps {
   settings: SiteSettingsRecord;
   locale: Locale;
-  isFallback: boolean;
 }
 
-export function HeroSection({ settings, locale, isFallback }: HeroSectionProps) {
+export function HeroSection({ settings, locale }: HeroSectionProps) {
   const t = UI_COPY[locale].hero;
   const ownerName = pickLocalized(settings.ownerNameTh, settings.ownerNameEn, locale);
   const roleTitle = pickLocalized(settings.roleTitleTh, settings.roleTitleEn, locale);
@@ -30,12 +29,6 @@ export function HeroSection({ settings, locale, isFallback }: HeroSectionProps) 
   return (
     <section className="border-b border-[var(--border-subtle)]">
       <div className="mx-auto max-w-[1160px] border-x border-[var(--border-subtle)]">
-        {isFallback && (
-          <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-2 text-xs text-[var(--fg-secondary)] sm:px-8">
-            {t.sampleBanner}
-          </div>
-        )}
-
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left 8 columns: Editorial Positioning */}
           <div className="flex flex-col justify-between px-5 py-14 sm:px-8 sm:py-20 lg:col-span-8 lg:border-r lg:border-[var(--border-subtle)]">
@@ -147,14 +140,6 @@ export function HeroSection({ settings, locale, isFallback }: HeroSectionProps) 
                   {t.locationLabel}
                 </dt>
                 <dd className="text-[var(--fg-secondary)]">{location}</dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 px-5 py-3 sm:px-6">
-                <dt className="font-mono text-[var(--fg-muted)]">
-                  {t.focusLabel}
-                </dt>
-                <dd className="text-right font-mono text-[11px] text-[var(--fg-secondary)]">
-                  {t.focusValue}
-                </dd>
               </div>
             </dl>
           </div>

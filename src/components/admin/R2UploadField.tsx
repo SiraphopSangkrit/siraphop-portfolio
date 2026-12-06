@@ -88,7 +88,7 @@ export function R2UploadField({
             <div className="text-xs text-[var(--fg-secondary)]">
               <p className="font-medium text-[var(--fg-primary)]">
                 {uploading
-                  ? "กำลังอัปโหลดขึ้น Cloudflare R2..."
+                  ? "กำลังอัปโหลด..."
                   : "ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์"}
               </p>
               {helperText && (

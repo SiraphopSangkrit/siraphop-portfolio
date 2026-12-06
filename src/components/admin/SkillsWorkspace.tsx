@@ -10,10 +10,10 @@ interface SkillsWorkspaceProps {
 }
 
 const CATEGORIES: { value: SkillCategory; label: string }[] = [
-  { value: "frontend", label: "Frontend & Product UI" },
-  { value: "backend", label: "Backend & PostgreSQL" },
-  { value: "cloud_devops", label: "Cloudflare & DevOps" },
-  { value: "tools", label: "Workflow & Tooling" },
+  { value: "frontend", label: "Frontend" },
+  { value: "backend", label: "Backend & Database" },
+  { value: "cloud_devops", label: "Cloud & DevOps" },
+  { value: "tools", label: "Tools & Workflow" },
 ];
 
 export function SkillsWorkspace({ initialSkills }: SkillsWorkspaceProps) {
@@ -68,11 +68,8 @@ export function SkillsWorkspace({ initialSkills }: SkillsWorkspaceProps) {
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="border-b border-[var(--border-subtle)] pb-5">
         <h1 className="text-2xl font-semibold tracking-tight text-[var(--fg-primary)]">
-          จัดการความเชี่ยวชาญและสแต็ก
+          จัดการความเชี่ยวชาญ
         </h1>
-        <p className="mt-1 text-sm text-[var(--fg-secondary)]">
-          จัดหมวดหมู่เทคโนโลยีที่ใช้จริง แสดงผลเป็นเมทริกซ์บนหน้าพอร์ตโฟลิโอ
-        </p>
       </div>
 
       <form
@@ -88,7 +85,7 @@ export function SkillsWorkspace({ initialSkills }: SkillsWorkspaceProps) {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="เช่น Drizzle ORM, Cloudflare Workers"
+            placeholder="เช่น TypeScript, Docker"
             className="mt-1.5 h-10 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm"
           />
         </div>

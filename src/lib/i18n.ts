@@ -51,10 +51,6 @@ export const UI_COPY = {
       contactMe: "ติดต่องาน",
       roleLabel: "ตำแหน่ง",
       locationLabel: "พื้นที่ทำงาน",
-      focusLabel: "โฟกัสหลัก",
-      focusValue: "Full-stack Web · Edge & PostgreSQL",
-      sampleBanner:
-        "กำลังแสดงข้อมูลตัวอย่างเริ่มต้น — เชื่อมต่อ PostgreSQL และจัดการเนื้อหาจริงได้ที่ /admin",
     },
     work: {
       heading: "ผลงานคัดสรร",
@@ -80,10 +76,10 @@ export const UI_COPY = {
       heading: "ความเชี่ยวชาญและเทคโนโลยี",
       description: "เครื่องมือและสแต็กที่ใช้งานจริงในการพัฒนาและดูแลระบบโปรดักชัน",
       categories: {
-        frontend: "Frontend & Product UI",
-        backend: "Backend & PostgreSQL",
-        cloud_devops: "Cloudflare & DevOps",
-        tools: "Workflow & Tooling",
+        frontend: "Frontend",
+        backend: "Backend & Database",
+        cloud_devops: "Cloud & DevOps",
+        tools: "Tools & Workflow",
       },
     },
     about: {
@@ -122,7 +118,7 @@ export const UI_COPY = {
     },
     footer: {
       rights: "สงวนลิขสิทธิ์",
-      ownerPortal: "สำหรับเจ้าของพอร์ต",
+      ownerPortal: "หลังบ้าน",
     },
   },
   en: {
@@ -140,10 +136,6 @@ export const UI_COPY = {
       contactMe: "Get in Touch",
       roleLabel: "ROLE",
       locationLabel: "LOCATION",
-      focusLabel: "FOCUS",
-      focusValue: "Full-stack Web · Edge & PostgreSQL",
-      sampleBanner:
-        "Showing starter sample data — connect PostgreSQL and manage live content in /admin.",
     },
     work: {
       heading: "Selected Work",
@@ -169,10 +161,10 @@ export const UI_COPY = {
       heading: "Capabilities & Stack",
       description: "Production technologies and workflows used day to day.",
       categories: {
-        frontend: "Frontend & Product UI",
-        backend: "Backend & PostgreSQL",
-        cloud_devops: "Cloudflare & DevOps",
-        tools: "Workflow & Tooling",
+        frontend: "Frontend",
+        backend: "Backend & Database",
+        cloud_devops: "Cloud & DevOps",
+        tools: "Tools & Workflow",
       },
     },
     about: {
@@ -211,7 +203,7 @@ export const UI_COPY = {
     },
     footer: {
       rights: "All rights reserved.",
-      ownerPortal: "Owner Portal",
+      ownerPortal: "Admin",
     },
   },
 } as const;

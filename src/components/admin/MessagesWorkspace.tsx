@@ -50,11 +50,8 @@ export function MessagesWorkspace({ initialMessages }: MessagesWorkspaceProps) {
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--fg-primary)]">
-            กล่องข้อความติดต่องาน
+            กล่องข้อความติดต่อ
           </h1>
-          <p className="mt-1 text-sm text-[var(--fg-secondary)]">
-            ข้อความจากหน้าพอร์ตโฟลิโอที่ผ่านการกรอง Cloudflare Turnstile และบันทึกใน PostgreSQL
-          </p>
         </div>
 
         <div className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs">

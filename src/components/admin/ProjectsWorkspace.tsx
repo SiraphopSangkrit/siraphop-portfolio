@@ -181,11 +181,8 @@ export function ProjectsWorkspace({ initialProjects }: ProjectsWorkspaceProps) {
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--fg-primary)]">
-            จัดการผลงานและ Case Study
+            จัดการผลงาน
           </h1>
-          <p className="mt-1 text-sm text-[var(--fg-secondary)]">
-            รองรับเนื้อหา 2 ภาษา (TH / EN), เขียน Markdown พร้อม Preview และอัปโหลดรูปขึ้น R2
-          </p>
         </div>
         <button
           type="button"
@@ -462,7 +459,7 @@ export function ProjectsWorkspace({ initialProjects }: ProjectsWorkspaceProps) {
           )}
 
           <R2UploadField
-            label="ภาพปกผลงาน (Cover Image — Cloudflare R2)"
+            label="ภาพปกผลงาน"
             folder="projects"
             accept="image/jpeg,image/png,image/webp,image/avif"
             value={editing.coverImageUrl}
