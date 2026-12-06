@@ -1,100 +1,81 @@
-// app/api/skills/[id]/route.ts - Individual skill operations
-import { NextRequest, NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Skill from '@/lib/models/Skill';
+import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+import { getDb } from "@/lib/db";
+import { skills } from "@/lib/db/schema";
+import { requireAdminSession } from "@/lib/auth-guard";
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  try {
-    await connectDB();
-    
-    const { id } = await params;
-    const skill = await Skill.findById(id);
-    
-    if (!skill) {
-      return NextResponse.json(
-        { success: false, error: 'Skill not found' },
-        { status: 404 }
-      );
-    }
-
-    return NextResponse.json({
-      success: true,
-      data: skill
-    });
-  } catch (error) {
-    console.error('Error fetching skill:', error);
-    return NextResponse.json(
-      { success: false, error: 'Failed to fetch skill' },
-      { status: 500 }
-    );
-  }
-}
+const SkillUpdateSchema = z.object({
+  name: z.string().trim().min(1).max(80).optional(),
+  category: z.enum(["frontend", "backend", "cloud_devops", "tools"]).optional(),
+  featured: z.boolean().optional(),
+  sortOrder: z.number().int().optional(),
+});
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    await connectDB();
-    
-    const { id } = await params;
-    const updateData = await request.json();
-    
-    const skill = await Skill.findByIdAndUpdate(
-      id,
-      updateData,
-      { new: true, runValidators: true }
-    );
-    
-    if (!skill) {
+    await requireAdminSession();
+  } catch {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const { id } = await context.params;
+    const body = await request.json();
+    const parsed = SkillUpdateSchema.safeParse(body);
+    if (!parsed.success) {
       return NextResponse.json(
-        { success: false, error: 'Skill not found' },
-        { status: 404 }
+        { success: false, error: "Invalid update payload", details: parsed.error.flatten() },
+        { status: 400 }
       );
     }
 
-    return NextResponse.json({
-      success: true,
-      data: skill
-    });
+    const db = await getDb();
+    const [updated] = await db
+      .update(skills)
+      .set(parsed.data)
+      .where(eq(skills.id, id))
+      .returning();
+
+    if (!updated) {
+      return NextResponse.json({ success: false, error: "Skill not found" }, { status: 404 });
+    }
+
+    revalidatePath("/");
+    return NextResponse.json({ success: true, data: updated });
   } catch (error) {
-    console.error('Error updating skill:', error);
-    return NextResponse.json(
-      { success: false, error: 'Failed to update skill' },
-      { status: 500 }
-    );
+    console.error("PUT /api/skills/[id] error:", error);
+    return NextResponse.json({ success: false, error: "Failed to update skill" }, { status: 500 });
   }
 }
 
 export async function DELETE(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  _request: NextRequest,
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    await connectDB();
-    
-    const { id } = await params;
-    const skill = await Skill.findByIdAndDelete(id);
-    
-    if (!skill) {
-      return NextResponse.json(
-        { success: false, error: 'Skill not found' },
-        { status: 404 }
-      );
+    await requireAdminSession();
+  } catch {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const { id } = await context.params;
+    const db = await getDb();
+    const [deleted] = await db.delete(skills).where(eq(skills.id, id)).returning();
+
+    if (!deleted) {
+      return NextResponse.json({ success: false, error: "Skill not found" }, { status: 404 });
     }
 
-    return NextResponse.json({
-      success: true,
-      message: 'Skill deleted successfully'
-    });
+    revalidatePath("/");
+    return NextResponse.json({ success: true, data: deleted });
   } catch (error) {
-    console.error('Error deleting skill:', error);
-    return NextResponse.json(
-      { success: false, error: 'Failed to delete skill' },
-      { status: 500 }
-    );
+    console.error("DELETE /api/skills/[id] error:", error);
+    return NextResponse.json({ success: false, error: "Failed to delete skill" }, { status: 500 });
   }
 }

@@ -15,50 +15,35 @@ The owner confirmed that both audiences have equal priority.
 
 ## Product Purpose
 
-A personal portfolio for Siraphop Sangkrit. Visitors can review work, skills, and professional experience, then follow contact or professional profile links to discuss employment or freelance opportunities. Success means helping either audience assess suitability and make contact.
+A personal portfolio for Siraphop Sangkrit. Visitors can review work, engineering case studies, skills, and professional experience, download a Resume PDF, and contact the owner directly through an integrated inquiry form or direct profile links. Success means helping either audience assess suitability and initiate contact effortlessly.
 
 ## Positioning
 
-The owner's confirmed professional focus and preferred title are “Software Developer.” Use this title consistently in future work. Distinctive expertise beyond that focus remains open.
+The owner's confirmed professional focus and preferred title are “Software Developer.” Use this title consistently in future work.
 
 ## Operating Context
 
-- The public portfolio is a single page at `/`, with navigation to home, about, skills, projects, and contact sections.
-- Visitors can follow project demo and source links, where provided, and email, GitHub, and LinkedIn links.
-- `/admin` provides content management for portfolio copy, projects, skills, and experience. Its existence does not establish an authentication or access-control requirement.
-- The development command is `npm run dev`. The existing application uses Next.js App Router, React, TypeScript, Tailwind CSS, and MongoDB through Mongoose.
+- The public portfolio at `/` is server-rendered with Next.js 16 App Router and dedicated sections for Hero (with availability status), Selected Work, Experience Timeline, Capabilities & Stack, About & Principles, and Contact.
+- Detailed project case studies live at `/projects/[slug]` with Markdown technical write-ups and Cloudflare R2 image galleries.
+- Owner-only authentication at `/login` (Better Auth with PostgreSQL sessions, supporting Email/Password and allowlisted GitHub OAuth; public sign-up disabled) protects the `/admin/*` CMS workspace and all write APIs via Next.js 16 `src/proxy.ts` + server session guards.
+- Runtime & Infrastructure: Next.js 16 on **Cloudflare Workers** via `@opennextjs/cloudflare`, **Neon Serverless PostgreSQL** pooled via **Cloudflare Hyperdrive** with **Drizzle ORM**, **Cloudflare R2** for project imagery, avatar, and Resume PDF uploads, and **Cloudflare Turnstile** for public contact form protection.
+- Local development (`npm run dev`) works immediately with bilingual starter fallback data when `DATABASE_URL` is not yet configured, and local media fallback `.local-r2/` when R2 is not bound.
 
 ## Capabilities and Constraints
 
-The following capabilities are present in the repository; live database content and production operation were not verified during initialization:
-
-- Editable hero, about, and contact content served by `/api/content`.
-- Featured project entries with descriptions, technologies, optional imagery, demo links, and source links.
-- Categorized skills and dated work experience, with ordering fields managed through the admin interface.
-- MongoDB persistence for content, projects, skills, and experience. The connection reads `MONGODB_URI`, with a local development fallback.
-- `/test-seed` and `/api/seed` provide sample-data tooling. Sample records are not evidence of the owner's actual work history.
-
-Language priority is Thai first, with English as the secondary language. Future content and interface work should follow this priority. The current implementation uses English; the mechanism for presenting both languages remains open.
-
-Open decisions: differentiating expertise, product-specific accessibility requirements, and any additional content or asset commitments.
+- Full bilingual Thai (`th`, default) and English (`en`) support persisted via `portfolio_locale` cookie, with dual-language PostgreSQL columns and automatic fallback.
+- Dual Dark (Warm Obsidian default) and Light (Warm Paper) theme toggle persisted via `portfolio_theme` cookie.
+- Owner CMS at `/admin/*` covering Overview, Projects (with Markdown Live Preview, Draft/Published, R2 upload), Experience, Skills, Messages Inbox (from public contact form), and Profile/Availability/Resume Settings.
+- Safe idempotent CLI seeding via `npm run db:seed` (`scripts/seed.ts`); public `/test-seed` and `/api/seed` routes have been removed.
 
 ## Brand Commitments
 
-The existing portfolio identifies its owner as Siraphop Sangkrit. The owner confirmed “Software Developer” as the professional title and Thai as the primary language, followed by English. No additional binding voice, identity, or visual requirements were supplied during initialization.
-
-## Evidence on Hand
-
-- Existing portfolio implementation: `src/app/page.tsx` and `src/app/components/`.
-- Content management interface: `src/app/admin/page.tsx`.
-- Content structure: `src/lib/models/` and `src/app/api/`.
-- Existing profile image asset: `public/96740d03-eb0b-415e-88fd-b8f2bc4f2091.jpg`.
-- `src/app/api/seed/route.ts` contains sample projects, employers, achievements, biography statistics, and placeholder contact details. Component fallback copy includes similar unverified claims. Do not promote these into factual portfolio claims without owner confirmation.
-- No verified client testimonials, performance results, project destinations, or employment history were established during initialization.
+The portfolio identifies its owner as Siraphop Sangkrit (`สิรภพ สังข์กฤต`). Confirmed professional title: “Software Developer.” Primary language: Thai (`th`), secondary language: English (`en`). Visual identity: **Precision Engineer Editorial** (`DESIGN.md`).
 
 ## Product Principles
 
 - Give employment and freelance evaluation equal priority.
 - Prioritize Thai content and support English as the secondary language.
-- Help visitors assess relevant work and skills and reach the owner.
-- Support the owner's existing workflow for maintaining portfolio content.
-- Ground professional claims in owner-confirmed facts and real work; keep sample data distinct from evidence.
+- Help visitors assess relevant work and skills and reach the owner with minimal friction.
+- Protect all content management and media uploads strictly behind owner-only authentication.
+- Ground professional claims in owner-confirmed facts and real work; keep starter sample entries clearly labeled until replaced via `/admin`.

@@ -1,7 +1,124 @@
 @import "tailwindcss";
-
 @plugin "tailwindcss-animate";
-
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: "Anuphan Variable", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Precision Engineer Editorial — Warm Paper (Light) */
+:root {
+  --bg-canvas: oklch(97.4% 0.003 95);
+  --bg-surface: oklch(100% 0 0);
+  --bg-subtle: oklch(94.6% 0.004 95);
+  --bg-hover: oklch(92.4% 0.005 95);
+
+  --border-subtle: oklch(88.2% 0.005 95);
+  --border-strong: oklch(77.5% 0.008 95);
+
+  --fg-primary: oklch(17.5% 0.006 265);
+  --fg-secondary: oklch(39.5% 0.010 265);
+  --fg-muted: oklch(50.5% 0.010 265);
+
+  --accent-cobalt: oklch(52.5% 0.220 262);
+  --accent-cobalt-hover: oklch(46.5% 0.220 262);
+  --accent-cobalt-fg: oklch(99% 0.002 265);
+  --accent-cobalt-soft: oklch(94.5% 0.030 262);
+
+  --status-emerald: oklch(56.0% 0.165 162);
+  --status-emerald-soft: oklch(94.5% 0.035 162);
+  --status-danger: oklch(55.0% 0.210 25);
+  --status-danger-soft: oklch(95.0% 0.030 25);
+
+  --shadow-elevated: 0 1px 2px oklch(15% 0.01 265 / 0.06), 0 8px 24px -8px oklch(15% 0.01 265 / 0.08);
+}
+
+/* Precision Engineer Editorial — Warm Obsidian (Dark Default) */
+.dark {
+  --bg-canvas: oklch(14.8% 0.006 265);
+  --bg-surface: oklch(18.4% 0.007 265);
+  --bg-subtle: oklch(21.8% 0.008 265);
+  --bg-hover: oklch(25.2% 0.009 265);
+
+  --border-subtle: oklch(27.2% 0.009 265);
+  --border-strong: oklch(36.5% 0.012 265);
+
+  --fg-primary: oklch(96.2% 0.004 265);
+  --fg-secondary: oklch(76.5% 0.009 265);
+  --fg-muted: oklch(61.5% 0.010 265);
+
+  --accent-cobalt: oklch(60.5% 0.210 262);
+  --accent-cobalt-hover: oklch(65.5% 0.200 262);
+  --accent-cobalt-fg: oklch(99% 0.002 265);
+  --accent-cobalt-soft: oklch(25.0% 0.055 262);
+
+  --status-emerald: oklch(71.0% 0.165 162);
+  --status-emerald-soft: oklch(24.0% 0.045 162);
+  --status-danger: oklch(66.0% 0.195 25);
+  --status-danger-soft: oklch(25.0% 0.050 25);
+
+  --shadow-elevated: 0 1px 2px oklch(0% 0 0 / 0.35), 0 12px 32px -10px oklch(0% 0 0 / 0.55);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    caret-color: var(--accent-cobalt);
+  }
+
+  ::selection {
+    background-color: var(--accent-cobalt-soft);
+    color: var(--fg-primary);
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cobalt);
+    outline-offset: 2px;
+  }
+
+  /* Custom scrollbars aligned to palette */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 4px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

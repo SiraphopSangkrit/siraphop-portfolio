@@ -1,100 +1,76 @@
-// app/api/experiences/route.ts - Experience CRUD operations
-import { NextRequest, NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Experience from '@/lib/models/Experience';
+import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { getDb } from "@/lib/db";
+import { experiences } from "@/lib/db/schema";
+import { getAllExperiencesAdmin, getPublishedExperiences } from "@/lib/data/portfolio";
+import { getAdminSession, requireAdminSession } from "@/lib/auth-guard";
 
-export async function GET() {
-  try {
-    await connectDB();
-    
-    const experiences = await Experience.find({}).sort({ order: 1, startDate: -1 });
+const ExperiencePayloadSchema = z.object({
+  companyTh: z.string().trim().min(1),
+  companyEn: z.string().trim().default(""),
+  positionTh: z.string().trim().min(1),
+  positionEn: z.string().trim().default(""),
+  locationTh: z.string().trim().default(""),
+  locationEn: z.string().trim().default(""),
+  descriptionTh: z.string().trim().default(""),
+  descriptionEn: z.string().trim().default(""),
+  achievementsTh: z.array(z.string().trim()).default([]),
+  achievementsEn: z.array(z.string().trim()).default([]),
+  technologies: z.array(z.string().trim()).default([]),
+  startDate: z.string().trim().min(4),
+  endDate: z.string().trim().nullable().optional(),
+  current: z.boolean().default(false),
+  published: z.boolean().default(true),
+  sortOrder: z.number().int().default(0),
+});
 
-    return NextResponse.json({
-      success: true,
-      data: experiences
-    });
-  } catch (error) {
-    console.error('Error fetching experiences:', error);
-    return NextResponse.json(
-      { success: false, error: 'Failed to fetch experiences' },
-      { status: 500 }
-    );
+export async function GET(request: NextRequest) {
+  const scope = request.nextUrl.searchParams.get("scope");
+  if (scope === "admin") {
+    const session = await getAdminSession();
+    if (!session) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    }
+    const data = await getAllExperiencesAdmin();
+    return NextResponse.json({ success: true, data });
   }
+
+  const result = await getPublishedExperiences();
+  return NextResponse.json({ success: true, data: result.data, isFallback: result.isFallback });
 }
 
 export async function POST(request: NextRequest) {
   try {
-    await connectDB();
-    
-    const experienceData = await request.json();
-    
-    if (!experienceData.company || !experienceData.position || !experienceData.startDate) {
-      return NextResponse.json(
-        { success: false, error: 'Company, position, and start date are required' },
-        { status: 400 }
-      );
-    }
-
-    const experience = new Experience(experienceData);
-    await experience.save();
-
-    return NextResponse.json({
-      success: true,
-      data: experience
-    }, { status: 201 });
-  } catch (error) {
-    console.error('Error creating experience:', error);
-    return NextResponse.json(
-      { success: false, error: 'Failed to create experience' },
-      { status: 500 }
-    );
+    await requireAdminSession();
+  } catch {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
   }
-}
 
-export async function PUT(request: NextRequest) {
   try {
-    await connectDB();
-    
-    const { experiences } = await request.json();
-    
-    if (!Array.isArray(experiences)) {
+    const body = await request.json();
+    const parsed = ExperiencePayloadSchema.safeParse(body);
+    if (!parsed.success) {
       return NextResponse.json(
-        { success: false, error: 'Experiences array is required' },
+        { success: false, error: "Invalid experience payload", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
 
-    const results = [];
-    
-    // Bulk update experiences
-    for (const experienceData of experiences) {
-      const { _id, ...updateData } = experienceData;
-      
-      if (_id) {
-        // Update existing experience
-        const experience = await Experience.findByIdAndUpdate(
-          _id,
-          updateData,
-          { new: true, runValidators: true }
-        );
-        if (experience) results.push(experience);
-      } else {
-        // Create new experience
-        const experience = new Experience(updateData);
-        await experience.save();
-        results.push(experience);
-      }
-    }
+    const db = await getDb();
+    const [created] = await db
+      .insert(experiences)
+      .values({
+        ...parsed.data,
+        endDate: parsed.data.current ? null : parsed.data.endDate ?? null,
+        updatedAt: new Date(),
+      })
+      .returning();
 
-    return NextResponse.json({
-      success: true,
-      data: results
-    });
+    revalidatePath("/");
+    return NextResponse.json({ success: true, data: created }, { status: 201 });
   } catch (error) {
-    console.error('Error bulk updating experiences:', error);
-    return NextResponse.json(
-      { success: false, error: 'Failed to update experiences' },
-      { status: 500 }
-    );
+    console.error("POST /api/experiences error:", error);
+    return NextResponse.json({ success: false, error: "Failed to create experience" }, { status: 500 });
   }
 }

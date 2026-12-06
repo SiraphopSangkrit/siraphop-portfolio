@@ -1,117 +1,47 @@
-// app/api/skills/route.ts - Skills CRUD operations
-import { NextRequest, NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Skill from '@/lib/models/Skill';
+import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { getDb } from "@/lib/db";
+import { skills } from "@/lib/db/schema";
+import { getSkills } from "@/lib/data/portfolio";
+import { requireAdminSession } from "@/lib/auth-guard";
 
-export async function GET(request: NextRequest) {
-  try {
-    await connectDB();
-    
-    const { searchParams } = new URL(request.url);
-    const category = searchParams.get('category');
-    
-    let query = {};
-    if (category) {
-      query = { category };
-    }
-    
-    const skills = await Skill.find(query).sort({ category: 1, order: 1, name: 1 });
-    
-    // Group skills by category
-    const groupedSkills = skills.reduce((acc: any, skill) => {
-      if (!acc[skill.category]) {
-        acc[skill.category] = [];
-      }
-      acc[skill.category].push(skill);
-      return acc;
-    }, {});
-    
-    return NextResponse.json({
-      success: true,
-      data: category ? skills : groupedSkills
-    });
-  } catch (error) {
-    console.error('Error fetching skills:', error);
-    return NextResponse.json(
-      { success: false, error: 'Failed to fetch skills' },
-      { status: 500 }
-    );
-  }
+const SkillPayloadSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  category: z.enum(["frontend", "backend", "cloud_devops", "tools"]),
+  featured: z.boolean().default(true),
+  sortOrder: z.number().int().default(0),
+});
+
+export async function GET() {
+  const result = await getSkills();
+  return NextResponse.json({ success: true, data: result.data, isFallback: result.isFallback });
 }
 
 export async function POST(request: NextRequest) {
   try {
-    await connectDB();
-    
-    const skillData = await request.json();
-    
-    if (!skillData.name || !skillData.category) {
-      return NextResponse.json(
-        { success: false, error: 'Name and category are required' },
-        { status: 400 }
-      );
-    }
-
-    const skill = new Skill(skillData);
-    await skill.save();
-
-    return NextResponse.json({
-      success: true,
-      data: skill
-    }, { status: 201 });
-  } catch (error) {
-    console.error('Error creating skill:', error);
-    return NextResponse.json(
-      { success: false, error: 'Failed to create skill' },
-      { status: 500 }
-    );
+    await requireAdminSession();
+  } catch {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
   }
-}
 
-export async function PUT(request: NextRequest) {
   try {
-    await connectDB();
-    
-    const { skills } = await request.json();
-    
-    if (!Array.isArray(skills)) {
+    const body = await request.json();
+    const parsed = SkillPayloadSchema.safeParse(body);
+    if (!parsed.success) {
       return NextResponse.json(
-        { success: false, error: 'Skills array is required' },
+        { success: false, error: "Invalid skill payload", details: parsed.error.flatten() },
         { status: 400 }
       );
     }
 
-    const results = [];
-    
-    // Bulk update skills
-    for (const skillData of skills) {
-      const { _id, ...updateData } = skillData;
-      
-      if (_id) {
-        // Update existing skill
-        const skill = await Skill.findByIdAndUpdate(
-          _id,
-          updateData,
-          { new: true, runValidators: true }
-        );
-        if (skill) results.push(skill);
-      } else {
-        // Create new skill
-        const skill = new Skill(updateData);
-        await skill.save();
-        results.push(skill);
-      }
-    }
+    const db = await getDb();
+    const [created] = await db.insert(skills).values(parsed.data).returning();
 
-    return NextResponse.json({
-      success: true,
-      data: results
-    });
+    revalidatePath("/");
+    return NextResponse.json({ success: true, data: created }, { status: 201 });
   } catch (error) {
-    console.error('Error bulk updating skills:', error);
-    return NextResponse.json(
-      { success: false, error: 'Failed to update skills' },
-      { status: 500 }
-    );
+    console.error("POST /api/skills error:", error);
+    return NextResponse.json({ success: false, error: "Failed to create skill" }, { status: 500 });
   }
 }

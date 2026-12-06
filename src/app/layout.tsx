@@ -1,33 +1,37 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { cookies } from "next/headers";
+import "@fontsource-variable/anuphan";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { parseLocale, parseTheme } from "@/lib/i18n";
+import { LocaleThemeProvider } from "@/components/providers/LocaleThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Siraphop Sangkrit - Full Stack Developer",
-  description: "Portfolio of Siraphop Sangkrit - Full Stack Developer",
+  title: "สิรภพ สังข์กฤต — Software Developer",
+  description:
+    "พอร์ตโฟลิโอของ สิรภพ สังข์กฤต (Siraphop Sangkrit) — Software Developer ผู้เชี่ยวชาญการออกแบบและพัฒนาเว็บแอปพลิเคชันแบบ Full-stack",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const locale = parseLocale(cookieStore.get("portfolio_locale")?.value);
+  const theme = parseTheme(cookieStore.get("portfolio_theme")?.value);
+
   return (
-    <html lang="en" className="dark " >
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gradient-to-b from-slate-700 to-slate-900`}
-      >
-        {children}
+    <html
+      lang={locale}
+      className={`${theme === "dark" ? "dark" : ""} ${GeistSans.variable} ${GeistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen antialiased">
+        <LocaleThemeProvider initialLocale={locale} initialTheme={theme}>
+          {children}
+        </LocaleThemeProvider>
       </body>
     </html>
   );
